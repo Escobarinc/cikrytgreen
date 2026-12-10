@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Komplexní rekultivace, obnova a údržba pozemků a zahrad.">
+<title>CIKRYTGREEN — Nový život pro váš pozemek</title>
+<link rel="preload" as="image" href="assets/video-po-poster.webp">
+<link rel="preload" as="image" href="assets/video-pred-poster.webp">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M7 3 4 5c-2 2 0 7 4 11s9 6 11 4l2-3-5-4-2 2c-2-1-4-3-5-5l2-2z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M4 20c5-7 9-10 14-13M5 17C1 7 11 3 21 3c-1 10-4 17-14 16"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v7c0 4-5 8-9 10-4-2-9-6-9-10V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18"/></symbol>
+<symbol id="compare-icon" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</defs></svg>
+
+<header class="site-header">
+  <a class="brand" href="#hero" aria-label="CIKRYTGREEN – úvod">
+    <svg viewBox="0 0 50 50" aria-hidden="true"><path fill="#4e6b37" d="M4 13c14 0 19 8 18 22C7 38 3 28 4 13ZM46 4C29 8 20 18 22 35 40 33 46 20 46 4Z"/><path d="M21 45c1-13 8-23 17-31" fill="none" stroke="#4e6b37" stroke-width="2.5"/><path d="M24 32c3-8 7-13 13-18" fill="none" stroke="#f4f1ef" stroke-width="1.7"/></svg>
+    <span>CIKRYTGREEN</span>
+  </a>
+  <nav id="navigation" aria-label="Hlavní navigace">
+    <a href="#services">Služby <svg class="icon"><use href="#down"/></svg></a>
+    <button data-dialog="projects">Realizace</button>
+    <button data-dialog="references">Reference</button>
+    <button data-dialog="about">O nás</button>
+    <button data-dialog="contact">Kontakt</button>
+  </nav>
+  <div class="header-actions">
+    <button class="phone" data-dialog="contact" aria-label="Kontakt"><svg class="icon"><use href="#phone"/></svg></button>
+    <button class="pill primary top-cta" data-dialog="contact">Nezávazná poptávka <svg class="icon"><use href="#arrow"/></svg></button>
+    <button class="mobile-menu" aria-controls="navigation" aria-expanded="false" aria-label="Otevřít menu"><svg class="icon"><use href="#menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section id="hero" aria-labelledby="headline">
+  <div class="hero-copy">
+    <p class="eyebrow"><i></i> REKULTIVACE <span>·</span> RENOVACE <span>·</span> ÚDRŽBA</p>
+    <h1 id="headline">Nový život<br><span>pro váš pozemek.</span></h1>
+    <p class="lead">Komplexní rekultivace, obnova a údržba pozemků a zahrad — od prvního zásahu až po dlouhodobou péči.</p>
+    <div class="hero-actions">
+      <a class="pill primary" href="#services">Naše služby <svg class="icon"><use href="#arrow"/></svg></a>
+      <button class="pill secondary" data-dialog="projects"><svg class="icon"><use href="#play"/></svg> Ukázky realizací</button>
+    </div>
+    <div class="benefits">
+      <div><svg class="icon"><use href="#leaf"/></svg><span>Kompletní<br>řešení</span></div>
+      <div><svg class="icon"><use href="#shield"/></svg><span>Odborný<br>tým</span></div>
+      <div><svg class="icon"><use href="#calendar"/></svg><span>Spolehlivá<br>realizace</span></div>
+    </div>
+  </div>
+
+  <div class="visual">
+    <div class="float">
+      <div class="stage" style="--split:58%">
+        <video class="after" muted loop playsinline autoplay preload="auto" poster="assets/video-po-poster.webp" aria-label="Upravená zahrada s trávníkem, kamennou cestou, stromem a levandulí, tráva se vlní ve větru"><source src="assets/video-po.webm" type="video/webm"><source src="assets/video-po.mp4" type="video/mp4"></video>
+        <video class="before" muted loop playsinline autoplay preload="auto" poster="assets/video-pred-poster.webp" aria-label="Zanedbaný pozemek s pařezem, větvemi a plevelem"><source src="assets/video-pred.webm" type="video/webm"><source src="assets/video-pred.mp4" type="video/mp4"></video>
+        <div class="split-line"><span class="thumb"><svg class="icon"><use href="#compare-icon"/></svg></span></div>
+        <span class="visual-label label-before"><i></i>Před</span>
+        <span class="visual-label label-after"><i></i>Po</span>
+        <input id="compare" type="range" min="0" max="100" value="60" aria-label="Porovnání pozemku před a po rekultivaci">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" aria-label="Naše služby">
+  <button class="card" data-service="0"><span class="card-img"><img src="assets/bagr.webp" alt="" width="640" height="569"></span><span class="card-copy"><strong>Rekultivace<br>pozemků</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
+  <button class="card" data-service="1"><span class="card-img"><img src="assets/renovace.webp" alt="" width="640" height="509"></span><span class="card-copy"><strong>Renovace<br>a obnova zahrad</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
+  <button class="card" data-service="2"><span class="card-img"><img src="assets/travnik.webp" alt="" width="640" height="490"></span><span class="card-copy"><strong>Údržba<br>zahrad a ploch</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
+  <button class="card" data-service="3"><span class="card-img"><img src="assets/teren.webp" alt="" width="640" height="492"></span><span class="card-copy"><strong>Terénní<br>úpravy</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
+</section>
+
+<section class="block" id="detail" aria-labelledby="detail-title">
+  <div class="block-head reveal">
+    <p class="eyebrow"><i></i> CO PRO VÁS UDĚLÁME</p>
+    <h2 id="detail-title">Od zarostlé džungle<br><span>po zahradu na užívání.</span></h2>
+    <p class="lead">Postaráme se o celý proces — od vyřezání náletů přes odvoz odpadu až po hotový trávník. Nemusíte shánět další firmy ani techniku.</p>
+  </div>
+  <div class="service-grid">
+    <article class="service reveal"><span class="num">01</span><h3>Rekultivace pozemků</h3><p>Z dlouho neudržované plochy uděláme pozemek připravený pro zahradu, stavbu domu nebo prodej.</p><ul><li>Vyřezání náletových dřevin a ostružiní</li><li>Kácení stromů, i rizikové</li><li>Frézování pařezů a odstranění kořenů</li><li>Štěpkování větví přímo na místě</li><li>Likvidace invazivních rostlin (křídlatka, bolševník)</li><li>Odvoz a ekologická likvidace odpadu</li></ul></article>
+    <article class="service reveal"><span class="num">02</span><h3>Renovace a obnova zahrad</h3><p>Citlivě oživíme starší zahradu — zachováme, co má hodnotu, a doplníme, co chybí.</p><ul><li>Obnova trávníků a záhonů</li><li>Zmlazení a prořez starších dřevin</li><li>Doplnění výsadby a mulčování</li><li>Nové cesty, terasy a vstupní zóny</li><li>Úpravy okolí bazénu</li></ul></article>
+    <article class="service reveal"><span class="num">03</span><h3>Údržba zahrad a ploch</h3><p>Pravidelná péče, aby zahrada vypadala dobře celý rok — jednorázově i dlouhodobě.</p><ul><li>Sečení a mulčování trávy</li><li>Vertikutace, hnojení a péče o trávník</li><li>Stříhání živých plotů a keřů</li><li>Prořez ovocných a okrasných stromů</li><li>Sezónní úklid listí a zimní údržba</li></ul></article>
+    <article class="service reveal"><span class="num">04</span><h3>Terénní úpravy</h3><p>Připravíme podklad, na kterém se dá stavět, sít i sázet.</p><ul><li>Srovnání a modelace terénu</li><li>Zlepšení struktury půdy, navezení ornice</li><li>Příprava pro založení trávníku</li><li>Výkopové práce minibagrem</li><li>Demolice starých chatek a kůlen</li></ul></article>
+  </div>
+</section>
+
+<section class="block" id="process" aria-labelledby="process-title">
+  <div class="block-head reveal">
+    <p class="eyebrow"><i></i> JAK TO PROBÍHÁ</p>
+    <h2 id="process-title">Čtyři kroky<br><span>k novému pozemku.</span></h2>
+  </div>
+  <ol class="steps">
+    <li class="reveal"><b>1</b><h3>Poptávka</h3><p>Pošlete pár fotek a popis pozemku. Ozveme se s nezávaznou konzultací.</p></li>
+    <li class="reveal"><b>2</b><h3>Prohlídka na místě</h3><p>Posoudíme stav porostu, terénu a přístupu pro techniku. Připravíme nabídku na míru.</p></li>
+    <li class="reveal"><b>3</b><h3>Realizace</h3><p>Nastoupíme s vlastní technikou — křovinořezy, mulčovače, štěpkovač, frézka na pařezy i minibagr.</p></li>
+    <li class="reveal"><b>4</b><h3>Předání a péče</h3><p>Odvezeme veškerý odpad a předáme čistý pozemek. Na přání navážeme založením zahrady a pravidelnou údržbou.</p></li>
+  </ol>
+</section>
+
+<section class="block" id="when" aria-labelledby="when-title">
+  <div class="when reveal">
+    <div>
+      <p class="eyebrow"><i></i> KDY SE OZVAT</p>
+      <h2 id="when-title">Čím dřív,<br><span>tím levněji.</span></h2>
+      <p class="lead">Nálety rostou rychle a každá další sezóna práci prodražuje. Zásah se vyplatí hlavně, když:</p>
+    </div>
+    <ul class="when-list">
+      <li><svg class="icon"><use href="#leaf"/></svg>Jste koupili zarostlý pozemek nebo ho chcete prodat</li>
+      <li><svg class="icon"><use href="#calendar"/></svg>Chystáte stavbu domu a potřebujete čistou plochu</li>
+      <li><svg class="icon"><use href="#shield"/></svg>Se na pozemku šíří invazivní rostliny</li>
+      <li><svg class="icon"><use href="#arrow"/></svg>Zahrada léta nikdo neudržoval a chcete ji znovu využívat</li>
+    </ul>
+    <button class="pill primary" data-dialog="contact">Nezávazná poptávka <svg class="icon"><use href="#arrow"/></svg></button>
+  </div>
+</section>
+
+<section class="block" id="tech" aria-labelledby="tech-title">
+  <div class="block-head reveal">
+    <p class="eyebrow"><i></i> VLASTNÍ TECHNIKA</p>
+    <h2 id="tech-title">Zvládneme i to,<br><span>na co sekačka nestačí.</span></h2>
+    <p class="lead">Nepotřebujeme si nic půjčovat ani čekat na subdodavatele. Techniku i odvoz odpadu máme vlastní, takže práce jde rychle a bez prostojů.</p>
+  </div>
+  <div class="tech-grid">
+    <div class="tech reveal"><h3>Křovinořezy a mulčovače</h3><p>Vysoká tráva, kopřivy, ostružiní i hustý nálet. Mulčovač porost rovnou rozdrtí na drobnou hmotu.</p></div>
+    <div class="tech reveal"><h3>Štěpkovač</h3><p>Větve zpracujeme přímo na místě. Štěpka se dá použít jako mulč do záhonů, nebo ji odvezeme.</p></div>
+    <div class="tech reveal"><h3>Frézka na pařezy</h3><p>Pařez rozemele i pod úroveň terénu, bez velkého výkopu. Na jeho místě pak může růst trávník.</p></div>
+    <div class="tech reveal"><h3>Minibagr a traktor</h3><p>Odstranění kořenů, srovnání terénu, výkopy i demolice starých chatek a kůlen.</p></div>
+    <div class="tech reveal"><h3>Rizikové kácení</h3><p>Stromy u domů, plotů nebo vedení kácíme bezpečně, po částech.</p></div>
+    <div class="tech reveal"><h3>Odvoz a likvidace</h3><p>Bioodpad, sutě i staré materiály odvezeme vlastní dopravou a ekologicky zlikvidujeme.</p></div>
+  </div>
+</section>
+
+<section class="block" id="faq" aria-labelledby="faq-title">
+  <div class="faq-wrap">
+    <div class="block-head reveal">
+      <p class="eyebrow"><i></i> ČASTÉ DOTAZY</p>
+      <h2 id="faq-title">Dobré vědět<br><span>před začátkem.</span></h2>
+      <p class="lead">Nenašli jste odpověď? Napište nám, rádi poradíme.</p>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>Kdy je nejlepší čas na vyčištění pozemku?</summary><p>Ideálně v době vegetačního klidu, zhruba od října do března. Dřeviny jsou bez listí, práce jde rychleji a neruší se hnízdění ptáků. Sečení a mulčování trávy děláme během celé sezóny.</p></details>
+      <details><summary>Potřebuji ke kácení stromu povolení?</summary><p>Často ano. Povolení od obecního úřadu je obvykle potřeba u stromů s obvodem kmene nad 80 cm ve výšce 130 cm. Výjimkou bývají stromy na zahradě u domu. Než začneme, ověříme to a se žádostí vám rádi pomůžeme.</p></details>
+      <details><summary>Co se stane s odpadem?</summary><p>Všechno odvezeme. Větve zpracujeme na štěpku, která se dá použít jako mulč. Zbytek bioodpadu skončí v kompostárně a stavební odpad na skládce. Po nás zůstane čistý pozemek.</p></details>
+      <details><summary>Na pozemku roste bolševník nebo křídlatka. Co s tím?</summary><p>Invazivní rostliny je potřeba řešit včas, jinak se rychle šíří i na okolní pozemky. Šťáva bolševníku na slunci popaluje kůži, proto pracujeme v ochranných pomůckách. Křídlatka zase obráží z kořenů, takže je potřeba zásah opakovat.</p></details>
+      <details><summary>Musím být u prací osobně?</summary><p>Nemusíte. Stačí s námi projít pozemek při prohlídce a domluvit, co zůstane a co půjde pryč.</p></details>
+      <details><summary>Navážete i založením zahrady?</summary><p>Ano. Po vyčištění můžeme terén srovnat, navézt ornici, založit trávník a osázet záhony. Pak se o zahradu můžeme i pravidelně starat.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="area" aria-labelledby="area-title">
+  <div class="area reveal">
+    <div>
+      <p class="eyebrow"><i></i> KDE PŮSOBÍME</p>
+      <h2 id="area-title">Váš region<br><span>a okolí.</span></h2>
+      <p class="lead">Město, okolní obce a dojezdová vzdálenost (doplnit). Na větší zakázky jezdíme i dál.</p>
+    </div>
+    <div class="contact-box">
+      <a href="tel:+420000000000"><svg class="icon"><use href="#phone"/></svg>+420 XXX XXX XXX</a>
+      <a href="mailto:info@cikrytgreen.cz"><svg class="icon"><use href="#arrow"/></svg>info@cikrytgreen.cz</a>
+      <button class="pill primary" data-dialog="contact">Nezávazná poptávka <svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer"><span>CIKRYTGREEN</span><a href="tel:+420000000000">+420 XXX XXX XXX</a><a href="mailto:info@cikrytgreen.cz">info@cikrytgreen.cz</a><small>© 2026 CIKRYTGREEN</small></footer>
+
+<dialog id="modal" aria-labelledby="modal-title"><button class="close" aria-label="Zavřít">×</button><div id="modal-content"></div></dialog>
+</body>
+</html>
