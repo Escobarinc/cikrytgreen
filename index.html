@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Komplexní rekultivace, obnova a údržba pozemků a zahrad.">
 <title>CIKRYTGREEN — Nový život pro váš pozemek</title>
-<link rel="preload" as="image" href="assets/video-po-poster.webp">
-<link rel="preload" as="image" href="assets/video-pred-poster.webp">
-<link rel="stylesheet" href="styles.css">
-<script src="script.js" defer></script>
+<link rel="preload" as="image" href="assets/vizualizace.webp">
+<link rel="preload" as="image" href="assets/vycisteno.webp">
+<link rel="stylesheet" href="styles.css?v=4">
+<script src="script.js?v=4" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -61,13 +61,13 @@
 
   <div class="visual">
     <div class="float">
-      <div class="stage" style="--split:58%">
-        <video class="after" muted loop playsinline autoplay preload="auto" poster="assets/video-po-poster.webp" aria-label="Upravená zahrada s trávníkem, kamennou cestou, stromem a levandulí, tráva se vlní ve větru"><source src="assets/video-po.webm" type="video/webm"><source src="assets/video-po.mp4" type="video/mp4"></video>
-        <video class="before" muted loop playsinline autoplay preload="auto" poster="assets/video-pred-poster.webp" aria-label="Zanedbaný pozemek s pařezem, větvemi a plevelem"><source src="assets/video-pred.webm" type="video/webm"><source src="assets/video-pred.mp4" type="video/mp4"></video>
+      <div class="stage" style="--split:50%">
+        <img class="after" src="assets/vizualizace.webp" alt="Vizualizace: stejné místo s novým trávníkem, jezírkem s kameny a moderním domem" width="1200" height="900" draggable="false">
+        <img class="before" src="assets/vycisteno.webp" alt="Skutečná fotka: vyčištěný pozemek po odstranění náletů" width="1200" height="900" draggable="false">
         <div class="split-line"><span class="thumb"><svg class="icon"><use href="#compare-icon"/></svg></span></div>
-        <span class="visual-label label-before"><i></i>Před</span>
-        <span class="visual-label label-after"><i></i>Po</span>
-        <input id="compare" type="range" min="0" max="100" value="60" aria-label="Porovnání pozemku před a po rekultivaci">
+        <span class="visual-label label-before"><i></i>Skutečný stav</span>
+        <span class="visual-label label-after"><i></i>Vizualizace</span>
+        <input id="compare" type="range" min="0" max="100" value="50" aria-label="Porovnání: skutečný stav pozemku a vizualizace zahrady">
       </div>
     </div>
   </div>
@@ -88,15 +88,15 @@
   </div>
   <div class="compare reveal">
     <div class="compare-copy">
-      <h3>Z vyčištěného pozemku<br>nová zahrada</h3>
-      <p>Vlevo skutečný stav po vyčištění: nálety jsou pryč, porost rozdrcený a dřevo připravené k odvozu. Vpravo vizualizace, jak může zahrada na stejném místě vypadat. Takový návrh vám rádi připravíme ještě před začátkem prací.</p>
+      <h3>Od zarostlého pozemku<br>k hotové zahradě</h3>
+      <p>Animovaná ukázka proměny: vlevo zarostlý pozemek s nálety a pařezem, vpravo stejné místo po rekultivaci a založení zahrady. Posuňte jezdcem a porovnejte.</p>
     </div>
-    <div class="cmp" style="--split:50%">
-      <img src="assets/vizualizace.webp" alt="Vizualizace: nový trávník, jezírko s kameny a moderní dům" width="1200" height="900" loading="lazy">
-      <img class="cmp-before" src="assets/vycisteno.webp" alt="Skutečná fotka: vyčištěný pozemek po odstranění náletů" width="1200" height="900" loading="lazy">
+    <div class="cmp cmp-video" style="--split:50%">
+      <video class="after" muted loop playsinline preload="metadata" poster="assets/video-po-poster.webp" aria-label="Upravená zahrada s trávníkem, kamennou cestou, stromem a levandulí, tráva se vlní ve větru"><source src="assets/video-po.webm" type="video/webm"><source src="assets/video-po.mp4" type="video/mp4"></video>
+      <video class="cmp-before" muted loop playsinline preload="metadata" poster="assets/video-pred-poster.webp" aria-label="Zanedbaný pozemek s pařezem, větvemi a plevelem"><source src="assets/video-pred.webm" type="video/webm"><source src="assets/video-pred.mp4" type="video/mp4"></video>
       <span class="cmp-line"><span class="thumb"><svg class="icon"><use href="#compare-icon"/></svg></span></span>
-      <span class="cmp-tag left">Skutečný stav</span><span class="cmp-tag right">Vizualizace</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Porovnání: skutečný stav a vizualizace">
+      <span class="cmp-tag left">Před</span><span class="cmp-tag right">Po</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Porovnání pozemku před a po rekultivaci">
     </div>
   </div>
   <div class="gallery">

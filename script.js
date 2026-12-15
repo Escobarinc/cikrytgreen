@@ -33,7 +33,7 @@ const stopDrag = () => { dragging = false; stage.classList.remove('dragging'); }
 stage.addEventListener('pointerup', stopDrag);
 stage.addEventListener('pointercancel', stopDrag);
 range.addEventListener('input', () => setSplit(+range.value));
-const HOME = 58; // výchozí pozice dělicí čáry
+const HOME = 50; // výchozí pozice dělicí čáry
 setSplit(HOME);
 
 /* úvodní "nápověda" – jezdec jednou přejede tam a zpět */
@@ -60,13 +60,13 @@ function introSweep() {
 introSweep();
 
 /* ---------- videa: synchronizace, pauza mimo obrazovku ---------- */
-const vids = [...stage.querySelectorAll('video')];
-if (reduceMotion) vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
-else {
-  // obě videa drží stejný čas, aby se před/po hýbalo spolu
-  setInterval(() => { const [a, b] = vids; if (a && b && !a.paused && Math.abs(a.currentTime - b.currentTime) > .15) b.currentTime = a.currentTime; }, 1000);
-  new IntersectionObserver(([en]) => vids.forEach(v => en.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .05 }).observe(stage);
-}
+// videa před/po v Realizacích: hrají jen když jsou vidět a drží stejný čas
+document.querySelectorAll('.cmp-video').forEach(box => {
+  const vids = [...box.querySelectorAll('video')];
+  if (reduceMotion) return;
+  setInterval(() => { const [a, b] = vids; if (!a.paused && Math.abs(a.currentTime - b.currentTime) > .15) b.currentTime = a.currentTime; }, 1000);
+  new IntersectionObserver(([en]) => vids.forEach(v => en.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .2 }).observe(box);
+});
 
 /* ---------- 3D: naklápění dioramy podle myši ---------- */
 if (!reduceMotion && finePointer) {
