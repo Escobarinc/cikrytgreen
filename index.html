@@ -30,7 +30,7 @@
   </a>
   <nav id="navigation" aria-label="Hlavní navigace">
     <a href="#services">Služby <svg class="icon"><use href="#down"/></svg></a>
-    <button data-dialog="projects">Realizace</button>
+    <a href="#realizace">Realizace</a>
     <button data-dialog="references">Reference</button>
     <button data-dialog="about">O nás</button>
     <button data-dialog="contact">Kontakt</button>
@@ -50,7 +50,7 @@
     <p class="lead">Komplexní rekultivace, obnova a údržba pozemků a zahrad — od prvního zásahu až po dlouhodobou péči.</p>
     <div class="hero-actions">
       <a class="pill primary" href="#services">Naše služby <svg class="icon"><use href="#arrow"/></svg></a>
-      <button class="pill secondary" data-dialog="projects"><svg class="icon"><use href="#play"/></svg> Ukázky realizací</button>
+      <a class="pill secondary" href="#realizace"><svg class="icon"><use href="#play"/></svg> Ukázky realizací</a>
     </div>
     <div class="benefits">
       <div><svg class="icon"><use href="#leaf"/></svg><span>Kompletní<br>řešení</span></div>
@@ -78,6 +78,18 @@
   <button class="card" data-service="1"><span class="card-img"><img src="assets/renovace.webp" alt="" width="640" height="509"></span><span class="card-copy"><strong>Renovace<br>a obnova zahrad</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
   <button class="card" data-service="2"><span class="card-img"><img src="assets/travnik.webp" alt="" width="640" height="490"></span><span class="card-copy"><strong>Údržba<br>zahrad a ploch</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
   <button class="card" data-service="3"><span class="card-img"><img src="assets/teren.webp" alt="" width="640" height="492"></span><span class="card-copy"><strong>Terénní<br>úpravy</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
+</section>
+
+<section class="block" id="realizace" aria-labelledby="realizace-title">
+  <div class="block-head reveal">
+    <p class="eyebrow"><i></i> REALIZACE</p>
+    <h2 id="realizace-title">Naše práce<br><span>v praxi.</span></h2>
+    <p class="lead">Smíšený záhon podél kamenné zídky: okrasné trávy, hortenzie, hosty a podzimní trvalky, před nimi udržovaný trávník.</p>
+  </div>
+  <div class="gallery">
+    <button class="shot reveal" data-photo="assets/realizace-1.webp" aria-label="Zvětšit fotku zahrady"><img src="assets/realizace-1-sm.webp" srcset="assets/realizace-1-sm.webp 900w, assets/realizace-1.webp 1600w" sizes="(max-width:560px) 100vw, 50vw" alt="Záhon s okrasnými trávami a hortenziemi u kamenné zídky, vpravo trávník" width="900" height="675" loading="lazy"></button>
+    <button class="shot reveal" data-photo="assets/realizace-2.webp" aria-label="Zvětšit fotku zahrady"><img src="assets/realizace-2-sm.webp" srcset="assets/realizace-2-sm.webp 900w, assets/realizace-2.webp 1600w" sizes="(max-width:560px) 100vw, 50vw" alt="Kamenná zídka s trvalkami, hostami a hortenziemi, za ní vzrostlé stromy" width="900" height="675" loading="lazy"></button>
+  </div>
 </section>
 
 <section class="block" id="detail" aria-labelledby="detail-title">
@@ -166,15 +178,14 @@
       <p class="lead">Město, okolní obce a dojezdová vzdálenost (doplnit). Na větší zakázky jezdíme i dál.</p>
     </div>
     <div class="contact-box">
-      <a href="tel:+420000000000"><svg class="icon"><use href="#phone"/></svg>+420 XXX XXX XXX</a>
-      <a href="mailto:info@cikrytgreen.cz"><svg class="icon"><use href="#arrow"/></svg>info@cikrytgreen.cz</a>
+      <a href="tel:+420770627372"><svg class="icon"><use href="#phone"/></svg>+420 770 627 372</a>
       <button class="pill primary" data-dialog="contact">Nezávazná poptávka <svg class="icon"><use href="#arrow"/></svg></button>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="site-footer"><span>CIKRYTGREEN</span><a href="tel:+420000000000">+420 XXX XXX XXX</a><a href="mailto:info@cikrytgreen.cz">info@cikrytgreen.cz</a><small>© 2026 CIKRYTGREEN</small></footer>
+<footer class="site-footer"><span>CIKRYTGREEN</span><a href="tel:+420770627372">+420 770 627 372</a><small>© 2026 CIKRYTGREEN</small></footer>
 
 <dialog id="modal" aria-labelledby="modal-title"><button class="close" aria-label="Zavřít">×</button><div id="modal-content"></div></dialog>
 </body>

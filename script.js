@@ -135,7 +135,7 @@ const services = [
 let previousFocus = null;
 function openModal(html) { previousFocus = document.activeElement; content.innerHTML = html; if (!modal.open) modal.showModal(); modal.querySelector('.close').focus(); }
 function contact(selected = '') {
-  openModal(`<h2 id="modal-title">Nezávazná poptávka</h2><p>Popište svůj pozemek a požadovanou službu. Pomůže i pár fotek. Nebo nám rovnou zavolejte na <a href="tel:+420000000000"><b>+420 XXX XXX XXX</b></a> či napište na <a href="mailto:info@cikrytgreen.cz"><b>info@cikrytgreen.cz</b></a>.</p><form id="contact-form"><label>Jméno<input name="name" autocomplete="name" required></label><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>Služba<select name="service" required><option value="">Vyberte službu</option>${services.map(([name]) => `<option${name === selected ? ' selected' : ''}>${name}</option>`).join('')}</select></label><label>Popis<textarea name="message" required minlength="10"></textarea></label><p class="notice">Formulář zatím poptávku neodesílá. Pro jistotu použijte telefon nebo e-mail výše.</p><button class="pill primary" type="submit">Uložit návrh poptávky</button><div class="form-status" role="status"></div></form>`);
+  openModal(`<h2 id="modal-title">Nezávazná poptávka</h2><p>Popište svůj pozemek a požadovanou službu. Pomůže i pár fotek. Nebo nám rovnou zavolejte na <a href="tel:+420770627372"><b>+420 770 627 372</b></a>.</p><form id="contact-form"><label>Jméno<input name="name" autocomplete="name" required></label><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>Služba<select name="service" required><option value="">Vyberte službu</option>${services.map(([name]) => `<option${name === selected ? ' selected' : ''}>${name}</option>`).join('')}</select></label><label>Popis<textarea name="message" required minlength="10"></textarea></label><p class="notice">Formulář zatím poptávku neodesílá. Pro jistotu nám zavolejte na číslo výše.</p><button class="pill primary" type="submit">Uložit návrh poptávky</button><div class="form-status" role="status"></div></form>`);
   const form = document.getElementById('contact-form');
   form.addEventListener('submit', e => {
     e.preventDefault(); if (!form.reportValidity()) return;
@@ -157,10 +157,12 @@ document.addEventListener('click', e => {
     const [title, desc, items, img] = services[+card.dataset.service];
     openModal(`<img class="modal-preview" src="${img}" alt=""><h2 id="modal-title">${title}</h2><p>${desc}</p><ul class="modal-list">${items.map(i => `<li>${i}</li>`).join('')}</ul><button class="pill primary" data-select-service="${card.dataset.service}">Poptat službu</button>`);
   }
+  const shot = e.target.closest('[data-photo]');
+  if (shot) { openModal(`<img class="modal-photo" src="${shot.dataset.photo}" alt="${shot.querySelector('img').alt}">`); modal.classList.add('wide'); return; }
   const select = e.target.closest('[data-select-service]');
   if (select) contact(services[+select.dataset.selectService][0]);
 });
 modal.querySelector('.close').addEventListener('click', () => modal.close());
 modal.addEventListener('click', e => { if (e.target === modal) { const r = modal.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close(); } });
-modal.addEventListener('close', () => { if (previousFocus && document.contains(previousFocus)) previousFocus.focus(); });
+modal.addEventListener('close', () => { modal.classList.remove('wide'); if (previousFocus && document.contains(previousFocus)) previousFocus.focus(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
