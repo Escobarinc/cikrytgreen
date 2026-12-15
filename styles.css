@@ -208,11 +208,26 @@ dialog p a{color:var(--green-bottom)}
 @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
 
 /* Realizace */
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.shot{padding:0;border:0;background:none;border-radius:20px;overflow:hidden;cursor:zoom-in;display:block}
-.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.compare{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px;align-items:center;margin-bottom:56px}
+.compare h3{margin:0 0 14px;font-size:clamp(24px,2vw,32px);line-height:1.15;letter-spacing:-.02em}
+.compare p{margin:0;color:var(--muted);line-height:1.6;max-width:46ch}
+.cmp{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .cmp-before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp .thumb{top:50%}
+.cmp-tag{position:absolute;bottom:16px;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;background:#fffffff0;pointer-events:none}
+.cmp-tag.left{left:16px}.cmp-tag.right{right:16px;background:#2c4a20e6;color:#fff}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:focus-within .thumb{outline:3px solid #6b8e4e;outline-offset:3px}
+.gallery{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:20px}
+.shot-wrap{margin:0}
+.shot{padding:0;border:0;background:none;border-radius:16px;overflow:hidden;cursor:zoom-in;display:block;width:100%}
+.shot img{display:block;width:100%;height:380px;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .shot:hover img{transform:scale(1.03)}
+.shot-wrap figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 dialog.wide{width:min(1400px,calc(100% - 32px));padding:12px;background:#111}
 dialog.wide .close{z-index:2}
 .modal-photo{display:block;width:100%;height:auto;max-height:calc(90vh - 24px);object-fit:contain;border-radius:12px}
-@media(max-width:560px){.gallery{grid-template-columns:1fr;gap:12px}}
+@media(max-width:1040px){.compare{grid-template-columns:1fr;gap:24px}.gallery{grid-template-columns:1fr 1fr}.shot img{height:300px}}
+@media(max-width:560px){.gallery{gap:12px}.shot img{height:220px}}

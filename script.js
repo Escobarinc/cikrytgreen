@@ -118,6 +118,13 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: .15 });
 document.querySelectorAll('.card, .reveal').forEach(el => io.observe(el));
 
+/* ---------- porovnání v Realizacích ---------- */
+document.querySelectorAll('.cmp').forEach(c => {
+  const r = c.querySelector('input');
+  const upd = () => c.style.setProperty('--split', r.value + '%');
+  r.addEventListener('input', upd); upd();
+});
+
 /* ---------- menu ---------- */
 const menu = document.querySelector('.mobile-menu'), nav = document.getElementById('navigation');
 function closeMenu() { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
