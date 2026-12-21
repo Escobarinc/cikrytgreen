@@ -121,6 +121,7 @@ document.querySelectorAll('.card, .reveal').forEach(el => io.observe(el));
 /* ---------- porovnání v Realizacích ---------- */
 document.querySelectorAll('.cmp').forEach(c => {
   const r = c.querySelector('input');
+  if (!r) return;
   const upd = () => c.style.setProperty('--split', r.value + '%');
   r.addEventListener('input', upd); upd();
 });
@@ -173,3 +174,106 @@ modal.querySelector('.close').addEventListener('click', () => modal.close());
 modal.addEventListener('click', e => { if (e.target === modal) { const r = modal.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close(); } });
 modal.addEventListener('close', () => { modal.classList.remove('wide'); if (previousFocus && document.contains(previousFocus)) previousFocus.focus(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* ---------- automatické střídání před / po (každých 15 s, stírání zleva doprava) ---------- */
+document.querySelectorAll('.cmp-auto').forEach(box => {
+  const before = box.querySelector('.cmp-before');
+  const tagL = box.querySelector('.cmp-tag.left'), tagR = box.querySelector('.cmp-tag.right');
+  let showingAfter = false;
+  const set = () => { tagL.classList.toggle('on', !showingAfter); tagR.classList.toggle('on', showingAfter); };
+  set();
+  if (reduceMotion) return;
+  const wipe = () => {
+    showingAfter = !showingAfter;
+    // "po": vrstva "před" odjede doprava; "před": vrstva "před" znovu přijede zleva
+    const frames = showingAfter
+      ? [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }]
+      : [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }];
+    before.animate(frames, { duration: 1800, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    box.style.setProperty('--edge', showingAfter ? 'right' : 'left');
+    box.classList.remove('sweep'); void box.offsetWidth; box.classList.add('sweep');
+    set();
+  };
+  setInterval(() => { if (!document.hidden) wipe(); }, 15000);
+});
+
+/* ---------- střídačka u zápatí: dodávky ↔ kontakt s animací, každých 5 s ---------- */
+document.querySelectorAll('.swap').forEach(box => {
+  const slides = [...box.querySelectorAll('.swap-slide')];
+  let i = 0;
+  if (reduceMotion) return;
+  setInterval(() => { if (document.hidden) return;
+    slides[i].classList.remove('on'); i = (i + 1) % slides.length; slides[i].classList.add('on'); }, 5000);
+});
+
+/* ---------- realizace: fotky jedou zprava doleva z rámečku do rámečku ---------- */
+document.querySelectorAll('.reel').forEach(reel => {
+  const track = reel.querySelector('.reel-track');
+  if (reduceMotion) return;
+  let busy = false, hover = false;
+  reel.addEventListener('pointerenter', () => hover = true);
+  reel.addEventListener('pointerleave', () => hover = false);
+  setInterval(() => {
+    if (busy || hover || document.hidden) return;
+    const first = track.firstElementChild;
+    const step = first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+    busy = true;
+    track.style.transition = 'transform 1.1s cubic-bezier(.65,0,.35,1)';
+    track.style.transform = `translateX(${-step}px)`;
+    track.addEventListener('transitionend', function done(e) {
+      if (e.target !== track) return;
+      track.removeEventListener('transitionend', done);
+      track.style.transition = 'none'; track.append(first); track.style.transform = 'none';
+      track.offsetWidth; busy = false;
+    });
+  }, 3500);
+});
+
+/* ---------- časté dotazy: otevírají se postupně při scrollu ---------- */
+(() => {
+  const items = [...document.querySelectorAll('.faq details')];
+  if (!items.length) return;
+  const manual = new WeakSet();
+  items.forEach(d => d.querySelector('summary').addEventListener('click', () => manual.add(d)));
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const line = innerHeight * .72;
+    items.forEach(d => {
+      if (manual.has(d)) return;
+      const want = d.getBoundingClientRect().top < line;
+      if (d.open !== want) d.open = want;
+    });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+
+/* ---------- časté dotazy: levá část jede dolů až ke spodní hraně seznamu ---------- */
+(() => {
+  const wrap = document.querySelector('.faq-wrap'), head = wrap && wrap.querySelector('.block-head'), list = wrap && wrap.querySelector('.faq');
+  if (!head || !list) return;
+  let raf = 0;
+  const place = () => {
+    raf = 0;
+    if (innerWidth <= 1040) { head.style.translate = ''; return; }
+    const w = wrap.getBoundingClientRect(), lb = list.getBoundingClientRect().bottom;
+    const max = Math.max(0, lb - w.top - head.offsetHeight);
+    const y = Math.min(max, Math.max(0, 110 - w.top));
+    head.style.translate = `0 ${y}px`;
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(place); };
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q);
+  new ResizeObserver(q).observe(list);
+  place();
+})();
+
+/* ---------- nadpisy: odlesk při příjezdu ---------- */
+if (!reduceMotion) {
+  const shineIo = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.remove('shine'); void e.target.offsetWidth; e.target.classList.add('shine');
+  }), { threshold: .8 });
+  document.querySelectorAll('.block h2').forEach(h => shineIo.observe(h));
+}
