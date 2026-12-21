@@ -99,18 +99,34 @@
     if (film.classList.contains('party-on')) { film.classList.remove('party-on'); syncSwitch(); }
     else startParty();
   };
-  // přes den kliknutí na květináč přetočí video do noci a párty se spustí
-  if (pot) pot.addEventListener('click', () => {
+  // klik na džbán: zahraje písnička a v 10,35 s se naráz spustí noc, dodávky, světla i padáky.
+  // Písnička je jen v místním náhledu (na webu kvůli autorským právům není) – bez ní se párty spustí hned.
+  const DROP = 10.35;
+  let song = null, waiting = false;
+  const goParty = () => {
+    waiting = false;
     if (!film.classList.contains('night')) {
-      wantParty = true;
-      if (intro.duration) { intro.play().catch(() => {}); intro.currentTime = Math.max(0, intro.duration - 0.05); }
-      return;
+      intro.pause(); film.classList.add('dusk', 'night');
+      loop.play().then(() => loop.classList.add('on')).catch(() => {});
     }
-    toggleParty();
+    startParty();
+  };
+  const watchDrop = () => {
+    if (!waiting) return;
+    if (song.currentTime >= DROP) goParty(); else requestAnimationFrame(watchDrop);
+  };
+  if (pot) pot.addEventListener('click', () => {
+    if (film.classList.contains('party-on')) { toggleParty(); if (song) song.pause(); return; }
+    if (waiting) return;
+    if (!song) { song = new Audio('assets/hudba/party-song.mp3'); song.preload = 'auto'; }
+    waiting = true;
+    song.currentTime = 0;
+    song.play().then(() => requestAnimationFrame(watchDrop)).catch(goParty);
   });
-  // vypínač ukončí představení: párty zhasne a vypínač zmizí
+  // vypínač ukončí představení: párty zhasne, hudba se zastaví a vypínač zmizí
   if (sw) sw.addEventListener('click', () => {
     film.classList.remove('party-on'); film.classList.add('show-over'); syncSwitch();
+    if (song) song.pause();
   });
 
   // mimo obrazovku pauza

@@ -436,3 +436,5 @@ main{position:relative}
 .party-switch svg{width:21px;height:21px}
 .party-switch b{font-size:10px}
 @media(max-width:820px){.party-switch{width:48px;height:48px;right:12px;bottom:12px}.party-switch svg{width:16px;height:16px}.party-switch b{font-size:8px}}
+/* dodávky na trávě: poloha jen v poměru ke scéně, aby seděly stejně na PC i v mobilu */
+.pvan{bottom:18.9%}
