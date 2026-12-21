@@ -5,8 +5,10 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.classList.add('dusk'); film.style.setProperty('--dk', 1); document.documentElement.style.setProperty('--dk', 1); return; }
 
   const small = innerWidth <= 820;
-  intro.src = small ? 'assets/intro/intro-720.mp4' : 'assets/intro/intro.mp4';
-  loop.src = small ? 'assets/intro/loop-720.mp4' : 'assets/intro/loop.mp4';
+  if (!intro.getAttribute('src')) intro.src = small ? 'assets/intro/intro-720.mp4' : 'assets/intro/intro.mp4';
+  // smyčka se stahuje až když úvod běží, aby mu nebrala rychlost
+  const needLoop = () => { if (!loop.getAttribute('src')) { loop.preload = 'auto'; loop.src = small ? 'assets/intro/loop-720.mp4' : 'assets/intro/loop.mp4'; } };
+  intro.addEventListener('timeupdate', () => { if (intro.currentTime > 3) needLoop(); });
 
   // chvíli fotka, pak zahrada ožije
   // iPhone video sám nenačte – přehrávání se spustí rovnou (nečeká se na canplay)
@@ -16,7 +18,7 @@
   const tryPlay = () => { if (!film.classList.contains('night') && intro.paused && !intro.ended) intro.play().catch(() => {}); };
   setTimeout(tryPlay, 1200);
   // když telefon automatické přehrávání zablokuje (úsporný režim), rozjede se při prvním dotyku / posunu
-  const kick = () => { tryPlay(); if (film.classList.contains('night') && loop.paused) loop.play().catch(() => {}); };
+  const kick = () => { tryPlay(); if (film.classList.contains('night') && loop.paused) { needLoop(); loop.play().catch(() => {}); } };
   ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(n => addEventListener(n, kick, { once: true, passive: true }));
 
   // nápis se objeví při soumraku
@@ -49,7 +51,7 @@
     film.classList.add('night');
     // po setmění se párty spustí sama
     if (wantParty) setTimeout(() => { if (!film.classList.contains('party-on')) startParty(); }, 1200);
-    loop.play().then(() => loop.classList.add('on')).catch(() => {});
+    needLoop(); loop.play().then(() => loop.classList.add('on')).catch(() => {});
   });
 
   // bouřka pro párty: padající hvězdy, déšť, blesky (vytvoří se až při prvním spuštění)
@@ -107,7 +109,7 @@
     waiting = false;
     if (!film.classList.contains('night')) {
       intro.pause(); film.classList.add('dusk', 'night');
-      loop.play().then(() => loop.classList.add('on')).catch(() => {});
+      needLoop(); loop.play().then(() => loop.classList.add('on')).catch(() => {});
     }
     startParty();
   };

@@ -6,14 +6,12 @@
 <meta name="description" content="Komplexní rekultivace, obnova a údržba pozemků a zahrad.">
 <title>CIKRYTGREEN — Nový život pro váš pozemek</title>
 <link rel="preload" as="image" href="assets/intro/poster.jpg">
-<link rel="preload" as="image" href="assets/vizualizace.webp">
-<link rel="preload" as="image" href="assets/vycisteno.webp">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/logo-mark.png">
 <link rel="stylesheet" href="styles.css?v=40">
 <link rel="stylesheet" href="intro.css?v=71">
 <script src="script.js?v=12" defer></script>
-<script src="intro.js?v=19" defer></script>
+<script src="intro.js?v=20" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -32,7 +30,8 @@
   <div class="film-stage">
     <img src="assets/intro/poster.jpg" alt="Moderní dům s rozkvetlou zahradou a terasou v podvečerním světle" width="1920" height="1080">
     <video id="film-intro" muted autoplay playsinline webkit-playsinline preload="auto"></video>
-    <video id="film-loop" muted playsinline webkit-playsinline loop preload="auto"></video>
+    <video id="film-loop" muted playsinline webkit-playsinline loop preload="none"></video>
+    <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('film-intro').src=innerWidth<=820?'assets/intro/intro-720.mp4':'assets/intro/intro.mp4'</script>
     <div class="party" aria-hidden="true">
       <i class="pw" style="left:28.9%;top:54%;width:6.9%;height:15.5%"></i>
       <i class="pw" style="left:45.9%;top:53.8%;width:18.3%;height:16%"></i>
@@ -95,10 +94,10 @@
 <main>
 <div class="night-fade" aria-hidden="true"></div>
 <section id="services" aria-label="Naše služby">
-  <button class="card" data-service="0"><span class="card-img"><img src="assets/bagr.webp" alt="" width="640" height="569"></span><span class="card-copy"><strong>Rekultivace<br>pozemků</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
-  <button class="card" data-service="1"><span class="card-img"><img src="assets/renovace.webp" alt="" width="640" height="509"></span><span class="card-copy"><strong>Renovace<br>a obnova zahrad</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
-  <button class="card" data-service="2"><span class="card-img"><img src="assets/travnik.webp" alt="" width="640" height="490"></span><span class="card-copy"><strong>Údržba<br>zahrad a ploch</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
-  <button class="card" data-service="3"><span class="card-img"><img src="assets/teren.webp" alt="" width="640" height="492"></span><span class="card-copy"><strong>Terénní<br>úpravy</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
+  <button class="card" data-service="0"><span class="card-img"><img src="assets/bagr.webp" loading="lazy" alt="" width="640" height="569"></span><span class="card-copy"><strong>Rekultivace<br>pozemků</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
+  <button class="card" data-service="1"><span class="card-img"><img src="assets/renovace.webp" loading="lazy" alt="" width="640" height="509"></span><span class="card-copy"><strong>Renovace<br>a obnova zahrad</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
+  <button class="card" data-service="2"><span class="card-img"><img src="assets/travnik.webp" loading="lazy" alt="" width="640" height="490"></span><span class="card-copy"><strong>Údržba<br>zahrad a ploch</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
+  <button class="card" data-service="3"><span class="card-img"><img src="assets/teren.webp" loading="lazy" alt="" width="640" height="492"></span><span class="card-copy"><strong>Terénní<br>úpravy</strong><span class="circle"><svg class="icon"><use href="#arrow"/></svg></span></span></button>
 </section>
 
 
@@ -148,9 +147,9 @@
   <div class="visual">
     <div class="float">
       <div class="stage" style="--split:50%">
-        <img class="after" src="assets/vizualizace.webp" alt="Vizualizace: stejné místo s novým trávníkem, jezírkem s kameny a moderním domem" width="1200" height="900" draggable="false">
-        <img class="viz-mark" src="assets/logo-mark.png" alt="" aria-hidden="true">
-        <img class="before" src="assets/vycisteno.webp" alt="Skutečná fotka: vyčištěný pozemek po odstranění náletů" width="1200" height="900" draggable="false">
+        <img class="after" src="assets/vizualizace.webp" loading="lazy" alt="Vizualizace: stejné místo s novým trávníkem, jezírkem s kameny a moderním domem" width="1200" height="900" draggable="false">
+        <img class="viz-mark" src="assets/logo-mark.png" loading="lazy" alt="" aria-hidden="true">
+        <img class="before" src="assets/vycisteno.webp" loading="lazy" alt="Skutečná fotka: vyčištěný pozemek po odstranění náletů" width="1200" height="900" draggable="false">
         <div class="split-line"><span class="thumb"><svg class="icon"><use href="#compare-icon"/></svg></span></div>
         <input id="compare" type="range" min="0" max="100" value="50" aria-label="Porovnání: skutečný stav pozemku a vizualizace zahrady">
       </div>
