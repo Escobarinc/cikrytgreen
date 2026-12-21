@@ -395,3 +395,20 @@ dialog.wide .close{z-index:2}
 @keyframes h-shine{from{background-position:160% 0,0 0}to{background-position:-60% 0,0 0}}
 @media (prefers-reduced-motion:reduce){.js .block h2.shine,.js .block h2.shine span{animation:none}}
 .js .block h2{--shine:linear-gradient(105deg,transparent 0 40%,#a9c45c 46%,#d9c06a 50%,#a9c45c 54%,transparent 60% 100%)}
+/* mobil / tablet: panel u zápatí bez střídání – kontakt a dodávky pod sebou */
+@media(max-width:1040px){
+  /* jeden panel se střídáním jako na počítači, výška podle právě zobrazené části (bez prázdného místa) */
+  .swap{display:block}
+  .swap-slide{display:none}
+  .swap-slide.on{display:block;animation:swap-in 1.2s ease both}
+}
+/* odlesk nadpisů: pomalejší a stříbrný */
+.js .block h2{--shine:linear-gradient(105deg,transparent 0 38%,#9aa3ab 44%,#dfe4e8 48.5%,#f7f9fb 50%,#dfe4e8 51.5%,#9aa3ab 56%,transparent 62% 100%)}
+.js .block h2.shine,.js .block h2.shine span{animation-duration:3.6s}
+.js .block h2.shine span{animation-delay:1s}
+/* luxusní stříbrný odlesk: měkký široký závoj + jasný úzký střed, plynulý přejezd */
+.js .block h2{--shine:linear-gradient(105deg,transparent 0 30%,rgba(190,198,206,.35) 38%,rgba(214,221,228,.75) 44%,#eef2f5 47.5%,#ffffff 50%,#eef2f5 52.5%,rgba(214,221,228,.75) 56%,rgba(190,198,206,.35) 62%,transparent 70% 100%)}
+.js .block h2.shine,.js .block h2.shine span{animation-duration:4.2s;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+.js .block h2.shine span{animation-delay:1.1s}
+.js .block h2{--shine:linear-gradient(105deg,transparent 0 32%,rgba(88,96,104,.55) 38%,#6f7881 42%,#9ca5ae 46%,#d4dade 49%,#eef1f3 50%,#d4dade 51%,#9ca5ae 54%,#6f7881 58%,rgba(88,96,104,.55) 62%,transparent 68% 100%)}
+@keyframes swap-in{from{opacity:0}to{opacity:1}}

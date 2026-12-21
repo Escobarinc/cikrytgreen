@@ -9,8 +9,15 @@
   loop.src = small ? 'assets/intro/loop-720.mp4' : 'assets/intro/loop.mp4';
 
   // chvíli fotka, pak zahrada ožije
-  const start = () => setTimeout(() => intro.play().then(() => intro.classList.add('on')).catch(() => {}), 1200);
-  if (intro.readyState >= 3) start(); else intro.addEventListener('canplay', start, { once: true });
+  // iPhone video sám nenačte – přehrávání se spustí rovnou (nečeká se na canplay)
+  intro.muted = true; loop.muted = true;
+  intro.addEventListener('playing', () => intro.classList.add('on'));
+  loop.addEventListener('playing', () => loop.classList.add('on'));
+  const tryPlay = () => { if (!film.classList.contains('night') && intro.paused && !intro.ended) intro.play().catch(() => {}); };
+  setTimeout(tryPlay, 1200);
+  // když telefon automatické přehrávání zablokuje (úsporný režim), rozjede se při prvním dotyku / posunu
+  const kick = () => { tryPlay(); if (film.classList.contains('night') && loop.paused) loop.play().catch(() => {}); };
+  ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(n => addEventListener(n, kick, { once: true, passive: true }));
 
   // nápis se objeví při soumraku
   intro.addEventListener('timeupdate', () => {
@@ -21,8 +28,11 @@
   let dk = -1;
   const tick = () => {
     const d = film.classList.contains('night') ? 1 : Math.min(1, Math.max(0, (intro.currentTime - 11.5) / 6));
+    // nadpis „Zahrada, kde se dobře sedí.“ přechází do obrysu o 2 s dřív (9,5–15,5 s)
+    const h = film.classList.contains('night') ? 1 : Math.min(1, Math.max(0, (intro.currentTime - 9.5) / 6));
+    film.style.setProperty('--dh', h.toFixed(3));
     if (Math.abs(d - dk) > .004) { dk = d; film.style.setProperty('--dk', d.toFixed(3)); document.documentElement.style.setProperty('--dk', d.toFixed(3)); }
-    if (d < 1) requestAnimationFrame(tick);
+    if (d < 1 || h < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 
@@ -38,7 +48,7 @@
   intro.addEventListener('ended', () => {
     film.classList.add('night');
     // po setmění se párty spustí sama
-    setTimeout(() => { if (!film.classList.contains('party-on')) startParty(); }, 1200);
+    if (wantParty) setTimeout(() => { if (!film.classList.contains('party-on')) startParty(); }, 1200);
     loop.play().then(() => loop.classList.add('on')).catch(() => {});
   });
 
@@ -76,6 +86,8 @@
     }
     box.innerHTML = h; host.prepend(box);
   }
+  // světelná show jen po kliknutí na džbán, sama se nespouští
+  var wantParty = false;
   function startParty() {
     film.classList.remove('show-over');
     if (!film.querySelector('.storm')) buildStorm();
@@ -90,6 +102,7 @@
   // přes den kliknutí na květináč přetočí video do noci a párty se spustí
   if (pot) pot.addEventListener('click', () => {
     if (!film.classList.contains('night')) {
+      wantParty = true;
       if (intro.duration) { intro.play().catch(() => {}); intro.currentTime = Math.max(0, intro.duration - 0.05); }
       return;
     }
@@ -106,4 +119,16 @@
     if (e.isIntersecting) { if (v.paused && !v.ended && v.classList.contains('on')) v.play().catch(() => {}); }
     else v.pause();
   }).observe(film);
+})();
+
+/* lesk tlačítek: každé tlačítko zná svou polohu ve skupině, aby pruh přejel plynule přes obě */
+(() => {
+  const box = document.querySelector('.film-actions');
+  if (!box) return;
+  const set = () => {
+    const bs = [...box.querySelectorAll('.film-btn')], x0 = bs[0].getBoundingClientRect().left;
+    const W = Math.max(...bs.map(b => b.getBoundingClientRect().right)) - x0;
+    bs.forEach(b => { b.style.setProperty('--x', (b.getBoundingClientRect().left - x0) + 'px'); b.style.setProperty('--W', W + 'px'); });
+  };
+  set(); addEventListener('resize', set); addEventListener('load', set);
 })();
