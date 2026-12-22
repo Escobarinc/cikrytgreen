@@ -30,7 +30,7 @@
   let dk = -1;
   const tick = () => {
     const d = film.classList.contains('night') ? 1 : Math.min(1, Math.max(0, (intro.currentTime - 11.5) / 6));
-    // nadpis „Zahrada, kde se dobře sedí.“ přechází do obrysu o 2 s dřív (9,5–15,5 s)
+    // nadpis „Dáváme zahradám život.“ přechází do obrysu o 2 s dřív (9,5–15,5 s)
     const h = film.classList.contains('night') ? 1 : Math.min(1, Math.max(0, (intro.currentTime - 9.5) / 6));
     film.style.setProperty('--dh', h.toFixed(3));
     if (Math.abs(d - dk) > .004) { dk = d; film.style.setProperty('--dk', d.toFixed(3)); document.documentElement.style.setProperty('--dk', d.toFixed(3)); }

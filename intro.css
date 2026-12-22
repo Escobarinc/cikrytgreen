@@ -363,7 +363,7 @@ main{position:relative}
 .party-pot .pg-sweep{left:30%;right:20%;top:31%;bottom:45%;border-radius:18% 18% 48% 48% / 22% 22% 60% 60%}
 .party-pot:hover,.party-pot:focus-visible{background:none}
 .party-pot .pg-sweep{top:56.5%;bottom:19.5%}
-/* při stmívání se „Zahrada, kde se dobře sedí.“ plynule změní na obrysové písmo ve zlatavé barvě */
+/* při stmívání se „Dáváme zahradám život.“ plynule změní na obrysové písmo ve zlatavé barvě */
 .film{--dh:0}
 .film .film-copy h2{color:color-mix(in srgb,#fff,transparent calc(var(--dh)*100%));
   -webkit-text-stroke:1px color-mix(in srgb,transparent,#ffd88c calc(var(--dh)*100%));
